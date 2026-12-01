@@ -36,12 +36,11 @@ spec:
     cloud:
       credentials:
         secretName: osc-bsu-csi
-
-    {{- if $.Values.global.https_proxy }}
-    httpsProxy: {{ $.Values.global.https_proxy | quote }}
-    {{- end }}
-    {{- if $.Values.global.no_proxy }}
-    noProxy: "{{ $.Values.global.no_proxy }},{{`{{ ( index .Cluster.spec.clusterNetwork.pods.cidrBlocks 0 ) }}`}},{{`{{ (index .Cluster.spec.clusterNetwork.services.cidrBlocks 0 ) }}`}},.svc,.svc.cluster,.svc.cluster.local,127.0.0.0/8,16,192.168.0.0/16"
-    {{- end }}
+      {{- if $.Values.global.https_proxy }}
+      httpsProxy: {{ $.Values.global.https_proxy | quote }}
+      {{- end }}
+      {{- if $.Values.global.no_proxy }}
+      noProxy: "{{ $.Values.global.no_proxy }},{{`{{ ( index .Cluster.spec.clusterNetwork.pods.cidrBlocks 0 ) }}`}},{{`{{ (index .Cluster.spec.clusterNetwork.services.cidrBlocks 0 ) }}`}},.svc,.svc.cluster,.svc.cluster.local,127.0.0.0/8,16,192.168.0.0/16"
+      {{- end }}
   {{- end }}
 {{ end -}}
