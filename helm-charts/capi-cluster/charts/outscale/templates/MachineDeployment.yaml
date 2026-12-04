@@ -45,7 +45,10 @@ metadata:
   {{- end }}
 spec:
   clusterName: {{ $clusterName }}
+  {{/* not specifying replicas is needed when autoscaling */}}
+  {{- if (not (eq $pool.replicas nil)) }}
   replicas: {{ $computedReplicas }}
+  {{- end }}
   selector:
     matchLabels: null
   rollout:
