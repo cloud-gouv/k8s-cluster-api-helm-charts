@@ -38,6 +38,32 @@ spec:
         enabled: true
       ui:
         enabled: false
+    {{- if $.Values.global.addons.cni.metrics.enabled }}
+      metrics:
+        enabled:
+          - drop:labelsContext=source_namespace,source_workload,destination_namespace,destination_workload,traffic_direction
+          - tcp:labelsContext=source_namespace,destination_namespace
+          - flow:labelsContext=source_namespace,destination_namespace
+          - flows-to-world:any-drop;port;labelsContext=source_namespace,source_workload
+          - policy:labelsContext=source_namespace,destination_namespace,traffic_direction
+        dashboards:
+          enabled: true
+          annotations:
+            grafana_folder: Cilium
+    prometheus:
+      enabled: true
+    dashboards:
+      enabled: true
+      annotations:
+        grafana_folder: Cilium
+    operator:
+      prometheus:
+        enabled: true
+      dashboards:
+        enabled: true
+        annotations:
+          grafana_folder: Cilium
+    {{- end }}
     ipam:
       mode: "cluster-pool"
       operator:
