@@ -20,6 +20,8 @@ global:
         # MTU of the underlying network, used by clusters without a cni.mtu label.
         # A cluster overrides it with cni.mtu=auto or cni.mtu=<int> (see capi-cluster)
         value: 1350
+      metrics:
+        enabled: true
     ccm:
       enabled: true
       type: openstack
